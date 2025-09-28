@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Codeverse Application Form</title>
+<style>
+/* General Styles */
+* {box-sizing: border-box;}
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    background: linear-gradient(135deg, #6C63FF, #3F3D56);
+    margin:0;
+    padding:0;
+}
+.container {
+    max-width: 700px;
+    margin: 50px auto;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    padding: 40px 30px;
+    position: relative;
+}
+h2 {
+    text-align: center;
+    color: #6C63FF;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+.header-sub {
+    text-align: center;
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 30px;
+    font-weight: 500;
+}
+
+/* Form Styles */
+form label {
+    font-weight: 500;
+    margin-bottom: 5px;
+    display: block;
+}
+form input[type="text"],
+form input[type="date"],
+form input[type="file"] {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+form input[type="text"]:focus,
+form input[type="date"]:focus,
+form input[type="file"]:focus {
+    border-color: #6C63FF;
+    box-shadow: 0 0 5px rgba(108,99,255,0.5);
+    outline: none;
+}
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: #6C63FF;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+button:hover {
+    background: #5848c2;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 100;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    overflow:auto;
+    background: rgba(0,0,0,0.6);
+}
+.modal-content {
+    background:#f9f9f9;
+    margin:5% auto;
+    padding:30px;
+    border-radius:15px;
+    max-width:650px;
+    animation: fadeIn 0.5s;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+@keyframes fadeIn { from {opacity:0} to {opacity:1} }
+.close {
+    float:right;
+    font-size:28px;
+    cursor:pointer;
+    color: #6C63FF;
+}
+
+/* Preview Modern Style */
+#previewContent {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.preview-card {
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 20px;
+    background: #fff;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+.preview-card h3 {
+    margin-bottom: 15px;
+    color: #6C63FF;
+}
+.preview-row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+.preview-label {
+    width: 40%;
+    font-weight: 600;
+    color: #333;
+}
+.preview-value {
+    width: 60%;
+    color: #555;
+}
+.preview-image {
+    display: block;
+    margin-top: 10px;
+    max-width: 150px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Buttons inside modal */
+.modal-content button {
+    width: 48%;
+    margin-right: 4%;
+    margin-top: 15px;
+}
+.modal-content button:last-child {
+    margin-right: 0;
+}
+
+/* Footer / Product mention */
+.footer {
+    text-align: center;
+    font-size: 13px;
+    color: #888;
+    margin-top: 20px;
+    font-weight: 500;
+}
+
+/* Responsive */
+@media(max-width:700px){
+    .container {
+        margin: 20px;
+        padding: 30px 20px;
+    }
+    .modal-content {
+        margin: 10% 10px;
+    }
+    .preview-label, .preview-value {
+        width: 100%;
+    }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <h2>Codeverse Hiring Portal</h2>
+    <div class="header-sub">Product by TCS iON</div>
+    <form id="appForm">
+        <label>Name:</label>
+        <input type="text" id="name" placeholder="Enter your full name" required>
+        
+        <label>Date of Birth:</label>
+        <input type="date" id="dob" required>
+        
+        <label>Father's Name:</label>
+        <input type="text" id="father" placeholder="Enter father's name" required>
+        
+        <label>Mother's Name:</label>
+        <input type="text" id="mother" placeholder="Enter mother's name" required>
+        
+        <label>Education:</label>
+        <input type="text" id="education" placeholder="Enter highest qualification" required>
+        
+        <label>Photo:</label>
+        <input type="file" id="photo" accept="image/*" required>
+        
+        <label>Signature:</label>
+        <input type="file" id="signature" accept="image/*" required>
+        
+        <label>Graduation Marksheet:</label>
+        <input type="file" id="marksheet" accept="image/*,.pdf" required>
+        
+        <button type="button" onclick="previewForm()">Preview & Submit</button>
+    </form>
+    <div class="footer">Powered & Product by TCS iON</div>
+</div>
+
+<!-- Preview Modal -->
+<div id="previewModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closePreview()">&times;</span>
+        <h2>Application Preview</h2>
+        <div id="previewContent"></div>
+        <button onclick="window.print()">Print</button>
+        <button onclick="payNow()">Pay ₹1499</button>
+    </div>
+</div>
+
+<script>
+function previewForm() {
+    let name = document.getElementById("name").value;
+    let dob = document.getElementById("dob").value;
+    let father = document.getElementById("father").value;
+    let mother = document.getElementById("mother").value;
+    let education = document.getElementById("education").value;
+
+    let photoFile = document.getElementById("photo").files[0];
+    let signatureFile = document.getElementById("signature").files[0];
+    let marksheetFile = document.getElementById("marksheet").files[0];
+
+    let previewContent = `
+        <div class="preview-card">
+            <h3>Personal Details</h3>
+            <div class="preview-row"><div class="preview-label">Name:</div><div class="preview-value">${name}</div></div>
+            <div class="preview-row"><div class="preview-label">DOB:</div><div class="preview-value">${dob}</div></div>
+            <div class="preview-row"><div class="preview-label">Father's Name:</div><div class="preview-value">${father}</div></div>
+            <div class="preview-row"><div class="preview-label">Mother's Name:</div><div class="preview-value">${mother}</div></div>
+            <div class="preview-row"><div class="preview-label">Education:</div><div class="preview-value">${education}</div></div>
+        </div>
+    `;
+
+    if(photoFile) previewContent += `<div class="preview-card"><h3>Photo</h3><img src="${URL.createObjectURL(photoFile)}" class="preview-image"></div>`;
+    if(signatureFile) previewContent += `<div class="preview-card"><h3>Signature</h3><img src="${URL.createObjectURL(signatureFile)}" class="preview-image"></div>`;
+    if(marksheetFile) previewContent += `<div class="preview-card"><h3>Graduation Marksheet</h3><div>${marksheetFile.name}</div></div>`;
+
+    document.getElementById("previewContent").innerHTML = previewContent;
+    document.getElementById("previewModal").style.display = "block";
+}
+
+function closePreview() {
+    document.getElementById("previewModal").style.display = "none";
+}
+
+function payNow() {
+    // Replace with actual payment link
+    window.location.href = "https://razorpay.me/@CodeVerse?amount=7unOpejHme904tlqAZFr2g%3D%3D";
+}
+</script>
+</body>
+</html>
